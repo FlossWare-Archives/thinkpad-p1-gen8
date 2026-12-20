@@ -34,6 +34,10 @@ rewritten.
 
 ## Priority: practical value × feasibility on this machine
 
+> **Historical snapshot (2026-11-19):** The status labels, ranking, and rationale in this
+> table describe the plan at creation time. They are not current milestone status; use the
+> [current roadmap](roadmap.md) for present-day status and remaining work.
+
 Scores are judgment calls (1–5), not measurements. They are shown so the ranking can be
 argued with rather than guessed at.
 
