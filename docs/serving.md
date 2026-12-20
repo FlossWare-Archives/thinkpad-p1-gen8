@@ -1,6 +1,10 @@
-# Multi-Session Serving — NPUW Qwen3-0.6B on Intel NPU
+# Multi-Session Serving — NPUW and Intel Arc GPU
 
-Date: 2026-11-19. Prototype: `serving/server.py` (this repo); benchmark client:
+NPU architecture and benchmark baseline date: 2026-11-19. The document began with the
+Qwen3-0.6B NPUW service and now also records the working Arc iGPU serving path and
+fleet results. Both accelerator paths are operational; the GPU is the practical host
+for larger local LLMs, while the NPU path remains useful for the small Qwen3-0.6B
+workload. Prototype: `serving/server.py` (this repo); benchmark client:
 `serving/bench_serving.py`; raw results: `serving/results/serving-results.jsonl`.
 
 ## Concurrency support in this release (source/API-inspected)
