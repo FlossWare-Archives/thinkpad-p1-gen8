@@ -1,3 +1,9 @@
+> **Historical archive (2026-12-20).** This is the original detailed roadmap preserved
+> for its milestone plans, measurements, and raw-result references. Its opening status
+> statements and planned sequencing describe the repository as of 2026-11-19 and are
+> superseded by the current [roadmap](roadmap.md). Do not use this archive as the
+> current project-status page.
+
 # Post-Project-1 Roadmap — Local AI Milestones for the ThinkPad P1 Gen 8
 
 Status: active plan, created 2026-11-19. Supersedes nothing; it is the forward-looking
