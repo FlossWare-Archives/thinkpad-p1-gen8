@@ -17,6 +17,23 @@ workload. Prototype: `serving/server.py` (this repo); benchmark client:
 - The NPU plugin exposes no multi-command-stream scheduling we can influence from the
   GenAI Python API.
 
+## Device execution paths
+
+The service exposes two working accelerator paths, but they do not share the same
+plugin-specific execution behavior:
+
+- **NPU (`--device NPU`):** uses OpenVINO GenAI NPUW for the Qwen3-0.6B INT4 path.
+  NPUW prompt/response bucket settings and the corresponding KV-window checks apply
+  here; the documented plugin-compiler configuration is required.
+- **Arc iGPU (`--device GPU`):** uses the regular stateful `LLMPipeline` GPU path, not
+  NPUW. NPUW-only properties such as `MAX_PROMPT_LEN` are not applicable and are
+  rejected by the GPU plugin. The optional `--f32` mode enables the documented
+  higher-precision correctness path.
+
+The worker, queue, session, and HTTP lifecycle described below are shared service
+architecture. Capacity and health details explicitly referring to NPUW are specific to
+the NPU path, not universal GPU limits.
+
 ## Architecture (delivered)
 
 Single persistent `LLMPipeline` owned by exactly **one worker thread**; HTTP front end
