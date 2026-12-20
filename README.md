@@ -3,13 +3,20 @@
 Reproducible AI engineering experiments and measured capabilities on the
 **Lenovo ThinkPad P1 Gen 8** (Intel Core Ultra 7 265H, Intel NPU).
 
-This is a hardware-platform engineering repository, not a model benchmark collection.
-The machine is the stable reference platform; each project documents what was built,
+This is a hardware-platform engineering repository, not a generic model leaderboard.
+The ThinkPad P1 Gen 8 is the reference platform; each workstream records what was built,
 how it was measured, and what the hardware and software stack actually delivered —
-including the failures and workarounds.
+including failures, workarounds, and negative results.
+
+**Current status (2026-12-20): both the Intel Arc iGPU and Intel NPU are operational.**
+The Arc iGPU is the practical host for local LLM generation and the measured model fleet.
+The NPU runs the Qwen3-0.6B INT4 OpenVINO GenAI NPUW path with the plugin compiler.
+The NPU's larger-model limitation is a performance limitation, not an unavailable device.
+See the [current roadmap](docs/roadmap.md) for completed milestones and remaining work.
 
 **Project 1: Intel NPU inference with OpenVINO GenAI NPUW and Qwen3-0.6B INT4.**
-Status: complete (2026-11-19). Everything below refers to that project unless noted.
+Status: complete (2026-11-19); its environment and benchmark figures below are a dated,
+reproducible baseline rather than a claim that the machine has not changed since then.
 
 **Project 2: fully-automated model measurement campaign** (`eval/`).
 Status: complete (2026-11-22). Every reachable model tier — 13 local OpenVINO
