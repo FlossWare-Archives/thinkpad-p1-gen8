@@ -17,7 +17,7 @@ These are measurements from one P1 Gen 8 configuration, not guarantees for every
 | Workstream | Status | Result / remaining work |
 |---|---|---|
 | M1 — NPU multi-turn serving | **Complete** | 256/512/1024-token bucket behavior measured. The 1024 bucket is the documented conversation-oriented choice; see the historical M1 results. |
-| M2 — Larger models on NPU | **Complete** | Official Qwen3-1.7B INT4 IR fails to compile on the pinned stack. A local conversion compiles but is far too slow to be a useful NPU generation model. |
+| M2 — Larger models on NPU | **Complete** | Official Qwen3-1.7B INT4 IR fails to compile on the pinned stack. A local conversion compiles but is far too slow to be a useful NPU generation model (0.17 tok/s median; [raw M2 measurements](../benchmarks/results/npu-large-models.jsonl), 2026-11-19). |
 | M3 — Arc GPU characterization and fleet | **Complete** | GPU inference, correctness mode, serving, and the local-model fleet have been exercised. The Arc iGPU is the preferred local LLM generation device on this machine. |
 | M4 — Driver/runtime compatibility | **Active, recurring** | The pinned OpenVINO 2026.5 stack is the known-good baseline. A newer OpenVINO master retest regressed both GPU performance and NPU operation. Keep the working stack pinned and add a compatibility row before upgrades. |
 
@@ -50,6 +50,6 @@ These are measurements from one P1 Gen 8 configuration, not guarantees for every
 - [Correctness methodology](correctness.md)
 - [Serving architecture and benchmarks](serving.md)
 - [Driver/compiler investigation](driver-compiler.md)
-- [GPU and fleet results](roadmap-history.md#fleet-sweep-2026-11-20-later-all-remaining-store-models-tested-on-the-arc-igpu)
+- [GPU and fleet results](roadmap-history.md#L599)
 - [Raw benchmark results](../benchmarks/results/)
 - [RPM/DEB packaging](../rpm/README.md)
