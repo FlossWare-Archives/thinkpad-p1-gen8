@@ -53,6 +53,11 @@ not in this repository.
 
 ## What works today
 
+> **Measurement dates:** the NPUW performance figures below are from the 2026-11-19
+> baseline. The Arc iGPU fleet figures are from the later 2026-11-20 fleet sweep (and
+> subsequent recorded runs). These are separate workloads and measurement dates; compare
+> them using their linked raw results rather than treating them as a single simultaneous run.
+
 - **NPUW path (primary)**: OpenVINO GenAI `LLMPipeline` on `device='NPU'`, running the
   original stateful Qwen3-0.6B INT4 OpenVINO IR end-to-end on the NPU, tuned to
   **45 tokens/s decode** and **~190 ms time-to-first-token** for short prompts.
