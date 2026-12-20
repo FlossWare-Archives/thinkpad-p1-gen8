@@ -1,6 +1,11 @@
-# NPU Inference Environment — Verified State (2026-11-19)
+# NPU Inference Environment — Reproducible Baseline Snapshot (2026-11-19)
 
-All facts below were re-verified on the machine on 2026-11-19 after reboot.
+This is the detailed NPU software/environment snapshot captured on 2026-11-19 after
+reboot. Treat package versions, paths, and measurements below as a reproducible
+historical baseline, not as a live inventory of the machine today. Both the NPU and
+the Intel Arc iGPU are now working; this page covers the NPUW path only. GPU
+characterization and the current accelerator-selection guidance are summarized in
+[the roadmap](roadmap.md) and [hardware notes](../hardware/thinkpad-p1-gen8.md).
 
 ## Hardware
 

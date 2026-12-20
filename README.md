@@ -3,13 +3,20 @@
 Reproducible AI engineering experiments and measured capabilities on the
 **Lenovo ThinkPad P1 Gen 8** (Intel Core Ultra 7 265H, Intel NPU).
 
-This is a hardware-platform engineering repository, not a model benchmark collection.
-The machine is the stable reference platform; each project documents what was built,
+This is a hardware-platform engineering repository, not a generic model leaderboard.
+The ThinkPad P1 Gen 8 is the reference platform; each workstream records what was built,
 how it was measured, and what the hardware and software stack actually delivered —
-including the failures and workarounds.
+including failures, workarounds, and negative results.
+
+**Current status (2026-12-20): both the Intel Arc iGPU and Intel NPU are operational.**
+The Arc iGPU is the practical host for local LLM generation and the measured model fleet.
+The NPU runs the Qwen3-0.6B INT4 OpenVINO GenAI NPUW path with the plugin compiler.
+The NPU's larger-model limitation is a performance limitation, not an unavailable device.
+See the [current roadmap](docs/roadmap.md) for completed milestones and remaining work.
 
 **Project 1: Intel NPU inference with OpenVINO GenAI NPUW and Qwen3-0.6B INT4.**
-Status: complete (2026-11-19). Everything below refers to that project unless noted.
+Status: complete (2026-11-19); its environment and benchmark figures below are a dated,
+reproducible baseline rather than a claim that the machine has not changed since then.
 
 **Project 2: fully-automated model measurement campaign** (`eval/`).
 Status: complete (2026-11-22). Every reachable model tier — 13 local OpenVINO
@@ -45,6 +52,11 @@ not in this repository.
 > about Intel NPU performance in general.
 
 ## What works today
+
+> **Measurement dates:** the NPUW performance figures below are from the 2026-11-19
+> baseline. The Arc iGPU fleet figures are from the later 2026-11-20 fleet sweep (and
+> subsequent recorded runs). These are separate workloads and measurement dates; compare
+> them using their linked raw results rather than treating them as a single simultaneous run.
 
 - **NPUW path (primary)**: OpenVINO GenAI `LLMPipeline` on `device='NPU'`, running the
   original stateful Qwen3-0.6B INT4 OpenVINO IR end-to-end on the NPU, tuned to

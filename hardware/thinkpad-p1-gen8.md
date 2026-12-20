@@ -5,7 +5,11 @@ reference platform, and projects measure what its accelerators can actually do.
 This page records the verified platform facts. All measurements elsewhere in this
 repository were taken on this exact machine.
 
-## Verified platform (2026-11-19)
+## Verified platform snapshot (2026-11-19)
+
+The package and kernel versions below are a dated inventory snapshot, not a guarantee
+that these remain the machine's current versions. The accelerator capability statements
+in the next section reflect the completed work recorded through 2026-11-20.
 
 | Component | Detail |
 |---|---|
@@ -37,12 +41,21 @@ repository were taken on this exact machine.
 
 ## Tested on this machine
 
-- Intel NPU via OpenVINO 2026.5 / GenAI `releases/2026/5` NPUW (this repository's
-  first project: Qwen3-0.6B INT4).
+- **Intel NPU:** OpenVINO 2026.5 / GenAI `releases/2026/5` NPUW with Qwen3-0.6B INT4.
+  The platform-3720 plugin-compiler workaround is required for this documented stack.
+- **Intel Arc iGPU:** OpenVINO GenAI GPU inference, multi-session serving, correctness
+  mode, and a multi-model fleet have been exercised. The measured fleet includes Qwen3
+  dense models through 14B, Qwen3-30B-A3B MoE, coder models, Mistral, and embeddings.
+  The recorded Qwen3-30B-A3B result is approximately 28–30 tok/s for the tested
+  short/medium-prompt workload. See [the roadmap and preserved results](../docs/roadmap.md).
+- **Both accelerators:** the repository documents working NPU and GPU paths. They are
+  distinct execution paths; do not infer per-inference device execution from plugin-load
+  evidence alone.
 
-## Not yet tested / future work
+## Remaining characterization / future work
 
-- Intel GPU (Arc iGPU) inference — untested.
-- CPU-plugin throughput characterization beyond the correctness reference role.
-- Other models (larger LLMs, embedding models) and other runtimes
-  (llama.cpp/GGUF, IPEX-LLM) — unsupported claims are intentionally absent.
+- Recurring OpenVINO, GenAI, driver, Level Zero, and kernel compatibility testing
+  (M4 in [the roadmap](../docs/roadmap.md)).
+- A comparable, repeatable benchmark and service contract for embedding and reranking.
+- CPU-plugin throughput characterization beyond its correctness-reference role.
+- Other runtimes (llama.cpp/GGUF, IPEX-LLM) remain outside the verified claims here.
