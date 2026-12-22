@@ -1,15 +1,15 @@
 Package: flossware-ollama-vulkan
-Version: 0.40.22-2
+Version: 0.40.25-2
 Architecture: amd64
 Maintainer: Flossy <scot.floess@gmail.com>
 Depends: libvulkan1, mesa-vulkan-drivers, passwd
 Recommends: systemd
 Conflicts: ollama
-Filename: pool/main/f/flossware-ollama-vulkan/flossware-ollama-vulkan_0.40.22-2_amd64.deb
-Size: 26764368
-MD5sum: c8ae69bcbe0815217da9bcedda792bad
-SHA1: 2c5723b7f89d446e5c464f3ece3a405814d7dd1e
-SHA256: 61e02dd00dfed8cf4af9e791dfea56e719f531417cbc6a95b09559982ea00a24
+Filename: pool/main/f/flossware-ollama-vulkan/flossware-ollama-vulkan_0.40.25-2_amd64.deb
+Size: 24941818
+MD5sum: 10e23f6460ad715365d5e35a8fdc264f
+SHA1: 3ffc745aa153ae138028127db9be879762859642
+SHA256: cd664e306560ba0e2e001b174a7d08266cfed18d126eb909a829a560ada31d9a
 Description: Ollama with the Vulkan backend, wired for the ThinkPad P1 Gen 8 Arc iGPU
  Official Vulkan-backend Ollama under /usr/local with a complete
  ollama.service unit (system user ollama) and iGPU systemd
