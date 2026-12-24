@@ -27,7 +27,7 @@ in the next section reflect the completed work recorded through 2026-11-20.
 1. **NPU compiler selection**: platform 3720 defaults to the *driver* NPU compiler on
    Linux, which fails model-independently (`ZE_RESULT_ERROR_UNKNOWN 0x7ffffffe`, even
    on a trivial Relu graph). `IE_NPU_COMPILER_TYPE=PLUGIN` is mandatory. See
-   [docs/driver-compiler.md](../docs/driver-compiler.md) and
+   [https://github.com/FlossWare/accelerator-npu/blob/main/docs/driver-compiler.md](https://github.com/FlossWare/accelerator-npu/blob/main/docs/driver-compiler.md) and
    [openvinotoolkit/openvino#38738](https://github.com/openvinotoolkit/openvino/issues/38738).
 2. **OpenVINO wheel omissions**: the 2026.5 wheel does not ship
    `libopenvino_intel_npu_compiler.so` / `..._loader.so`; they must be symlinked from

@@ -25,7 +25,7 @@ export LD_LIBRARY_PATH="${FLOSSWARE_AI_ROOT}/install/openvino-2026.5-python/open
 
 # MANDATORY on NPU platform 3720 (Arrow Lake-H) on Linux: OpenVINO defaults this
 # platform to the driver NPU compiler, which fails model-independently
-# (ZE_RESULT_ERROR_UNKNOWN 0x7ffffffe; see docs/driver-compiler.md and
+# (ZE_RESULT_ERROR_UNKNOWN 0x7ffffffe; see https://github.com/FlossWare/accelerator-npu/blob/main/docs/driver-compiler.md and
 # openvinotoolkit/openvino#38738). The plugin compiler works.
 export IE_NPU_COMPILER_TYPE=PLUGIN
 

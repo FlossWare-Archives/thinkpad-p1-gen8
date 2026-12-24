@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Reproducible launch of the best measured NPUW configuration for Qwen3-0.6B INT4
-# on the ThinkPad P1 Gen 8. See docs/npuw-tuning.md for the experiment table
+# on the ThinkPad P1 Gen 8. See https://github.com/FlossWare/accelerator-npu/blob/main/docs/npuw-tuning.md for the experiment table
 # behind these values.
 #
 # Usage (from the repository root or from scripts/):
@@ -17,7 +17,7 @@ source scripts/env.sh
 #   MAX_PROMPT_LEN=64        -> TTFT 189 ms for short prompts (-36% vs 256)
 #   MIN_RESPONSE_LEN=64      -> plugin-aligned floor. KV window = 64 + 64 = 128 tokens:
 #                               prompt + max_new_tokens beyond 128 is silently
-#                               truncated (issue #13, docs/npuw-tuning.md finding 4)
+#                               truncated (issue #13, https://github.com/FlossWare/accelerator-npu/blob/main/docs/npuw-tuning.md finding 4)
 # First cold compile ~20 s; subsequent loads ~1.1 s from $NPUW_CACHE_DIR.
 export NPUW_BEST_CONFIG="MAX_PROMPT_LEN=64 MIN_RESPONSE_LEN=64 GENERATE_HINT=BEST_PERF"
 

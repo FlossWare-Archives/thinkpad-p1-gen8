@@ -46,10 +46,10 @@ These are measurements from one P1 Gen 8 configuration, not guarantees for every
 
 - [Hardware inventory](../hardware/thinkpad-p1-gen8.md)
 - [NPU environment snapshot](environment.md)
-- [NPUW tuning results](npuw-tuning.md)
+- [NPUW tuning results](https://github.com/FlossWare/accelerator-npu/blob/main/docs/npuw-tuning.md)
 - [Correctness methodology](correctness.md)
 - [Serving architecture and benchmarks](serving.md)
-- [Driver/compiler investigation](driver-compiler.md)
+- [Driver/compiler investigation](https://github.com/FlossWare/accelerator-npu/blob/main/docs/driver-compiler.md)
 - [GPU and fleet results](roadmap-history.md#L603)
 - [Raw benchmark results](../benchmarks/results/)
 - [RPM/DEB packaging](../rpm/README.md)

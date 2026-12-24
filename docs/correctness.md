@@ -49,7 +49,7 @@ by GenAI's per-sequence capacity check (`lm_encoding.cpp:134` with
 `utils.cpp:933`) and by the plugin's own guards (`llm_infer_request.cpp:1505, 1544`);
 the NPU run requested 321 tokens of window — one more than configured — so it stopped
 gracefully at the limit. Source-verified, not just arithmetic: see
-[npu-early-stop-investigation.md](npu-early-stop-investigation.md). **Empirically
+[npu-early-stop-investigation.md](https://github.com/FlossWare/accelerator-npu/blob/main/docs/npu-early-stop-investigation.md). **Empirically
 confirmed** (NPU machine, 2026-11-19, 11 boundary probes, raw:
 [`validation/results/boundary-probes.json`](../validation/results/boundary-probes.json),
 script `validation/boundary_probe.py`): the 193 × 128 case reproduces (127 tokens),

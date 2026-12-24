@@ -51,6 +51,18 @@ not in this repository.
 > [hardware/thinkpad-p1-gen8.md](hardware/thinkpad-p1-gen8.md)). They are not claims
 > about Intel NPU performance in general.
 
+## The accelerator split (issues #26–#30)
+
+The inference stack is being extracted into vendor-neutral repos;
+this repository remains the **machine-specific** home for the P1 Gen 8 —
+hardware profile, validation, benchmarks, and measured results:
+
+| Repo | Owns |
+|---|---|
+| [accelerator](https://github.com/FlossWare/accelerator) | Inference/execution contracts, schedulers, routing, conformance suites |
+| [accelerator-npu](https://github.com/FlossWare/accelerator-npu) | Intel NPU backend (OpenVINO GenAI / NPUW); NPU tuning and investigation docs moved there |
+| [accelerator-gpu](https://github.com/FlossWare/accelerator-gpu) | Intel Arc iGPU backend (OpenVINO GenAI; f32 / multimodal) |
+
 ## What works today
 
 > **Measurement dates:** the NPUW performance figures below are from the 2026-11-19
@@ -94,7 +106,7 @@ Full details, install layout, and the two mandatory workarounds:
 
 ## Verified results (measured 2026-11-19)
 
-### NPUW performance ([docs/npuw-tuning.md](docs/npuw-tuning.md))
+### NPUW performance ([https://github.com/FlossWare/accelerator-npu/blob/main/docs/npuw-tuning.md](https://github.com/FlossWare/accelerator-npu/blob/main/docs/npuw-tuning.md))
 
 TTFT and decode figures use the token-ID accounting (issue #1: throughput is computed
 from generated token IDs, not streamer callback counts; re-measured 2026-11-19, rows
@@ -114,7 +126,7 @@ not affect.
   `prompt_tokens + max_new_tokens` exceeds it, the generation is **silently truncated**
   (prefix-exact, no error) — e.g. a 5-token prompt asking for 128 tokens gets 123.
   Raise `MIN_RESPONSE_LEN` for longer responses. Source-traced and confirmed on the NPU:
-  [docs/npu-early-stop-investigation.md](docs/npu-early-stop-investigation.md).
+  [https://github.com/FlossWare/accelerator-npu/blob/main/docs/npu-early-stop-investigation.md](https://github.com/FlossWare/accelerator-npu/blob/main/docs/npu-early-stop-investigation.md).
 
 - The previously circulated "13 tok/s" figure was a measurement artifact (TTFT folded
   into the decode denominator); a second correction (issue #1) replaced the streamer
@@ -151,7 +163,7 @@ not affect.
   clients two pipelines are ~16% faster (2.17 vs 1.86 req/s). See
   [docs/serving.md](docs/serving.md).
 
-### Driver compiler ([docs/driver-compiler.md](docs/driver-compiler.md))
+### Driver compiler ([https://github.com/FlossWare/accelerator-npu/blob/main/docs/driver-compiler.md](https://github.com/FlossWare/accelerator-npu/blob/main/docs/driver-compiler.md))
 
 - Platform 3720 defaults to the driver NPU compiler on Linux and fails
   model-independently; documented in

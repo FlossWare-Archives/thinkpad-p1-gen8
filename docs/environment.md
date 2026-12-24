@@ -72,7 +72,7 @@ tbb and both NPU compiler libs are already inside the wheel's `openvino/libs/`.
 Launch script: `scripts/run-npuw.sh` (the original acceptance script lives outside this repo). Baseline config:
 `MAX_PROMPT_LEN=256, MIN_RESPONSE_LEN=64, CACHE_DIR=~/AI/npuw-cache`.
 
-**Current baseline (mpl=256, default hints) — measured 2026-11-19 with `benchmarks/benchmark.py`, token-ID accounting** (issue #1: numerator = generated token IDs − 1, interval = first streamer callback → `generate()` return; see [docs/npuw-tuning.md](npuw-tuning.md) and [`benchmarks/results/results.jsonl`](../benchmarks/results/results.jsonl), rows `re-baseline-warm`, `re-bestperf-mpl256`, `re-mp64-bestperf`; cold-compile times come from the historical `baseline-cold` / `e1-bestperf-cold` rows, since compile time does not depend on token accounting):
+**Current baseline (mpl=256, default hints) — measured 2026-11-19 with `benchmarks/benchmark.py`, token-ID accounting** (issue #1: numerator = generated token IDs − 1, interval = first streamer callback → `generate()` return; see [https://github.com/FlossWare/accelerator-npu/blob/main/docs/npuw-tuning.md](https://github.com/FlossWare/accelerator-npu/blob/main/docs/npuw-tuning.md) and [`benchmarks/results/results.jsonl`](../benchmarks/results/results.jsonl), rows `re-baseline-warm`, `re-bestperf-mpl256`, `re-mp64-bestperf`; cold-compile times come from the historical `baseline-cold` / `e1-bestperf-cold` rows, since compile time does not depend on token accounting):
 - cold compile: **6.2 s**; warm load (cache hit): **1.0 s**
 - TTFT: **297 ms**; decode: **36.5 tok/s**
 - with `GENERATE_HINT=BEST_PERF`: **42.2 tok/s** decode at mpl=256, **44.6 tok/s** at mpl=64 (TTFT 189 ms; cold compile 19.8 s, ~1.1 s warm — see tuning doc)

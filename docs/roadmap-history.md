@@ -45,7 +45,7 @@ argued with rather than guessed at.
 |---|---|---|---|---|---|---|
 | 1 | **M1 — Sustained multi-turn / longer-context serving** | 5 | 5 | 25 | M | Turns the working 0.6B path into something usable: at the current 64-token bucket a session dies after ~3 short exchanges ([docs/serving.md](serving.md)). COMPLETE 2026-11-19: mpl=1024 recommended for conversations; decode is context-independent; session isolation verified under history growth (results in the M1 section). |
 | 2= | **M2 — Larger model on the NPU** | 5 | 3 | 15 | L | The biggest capability lever: 0.6B is a working path, not necessarily a useful assistant. Feasibility is uncertain because a new INT4 IR must be converted and the 3720 NPU may not compile or fit it. |
-| 2= | **M4 — Driver/runtime compatibility matrix** | 3 | 5 | 15 | S, recurring | Cheap insurance. The 3720 compiler-selection defect is closed upstream without a fix ([docs/driver-compiler.md](driver-compiler.md)), so every stack upgrade is a risk to a working machine. Reuses existing smoke tests. Runs in parallel with the capability track and does not compete for it. |
+| 2= | **M4 — Driver/runtime compatibility matrix** | 3 | 5 | 15 | S, recurring | Cheap insurance. The 3720 compiler-selection defect is closed upstream without a fix ([https://github.com/FlossWare/accelerator-npu/blob/main/docs/driver-compiler.md](https://github.com/FlossWare/accelerator-npu/blob/main/docs/driver-compiler.md)), so every stack upgrade is a risk to a working machine. Reuses existing smoke tests. Runs in parallel with the capability track and does not compete for it. |
 | 4 | **M3 — Intel Arc GPU characterization** | 4 | 3 | 12 | M | Answers the other half of the platform question, but with the same 0.6B artifact it changes device choice more than capability. The GPU path is entirely untested and its runtime may not be installed. Best done after M1's harness exists and alongside/after M2 so the larger IR can also be tried on the GPU. |
 
 Deliberately **not** scheduled: embeddings, dedicated thermal characterization, and the
@@ -66,14 +66,14 @@ designed around them.
 
 | Fact | Source |
 |---|---|
-| NPUW Qwen3-0.6B INT4 decode is **44.6 tok/s** with `GENERATE_HINT=BEST_PERF` at mpl=64; baseline `FAST_COMPILE` is 36.5 tok/s (token-ID accounting, re-measured 2026-11-19). | [docs/npuw-tuning.md](npuw-tuning.md) |
-| TTFT is dominated by the shape bucket: **189 ms** at `MAX_PROMPT_LEN=64` (BEST_PERF), **297 ms** at 256 (baseline) — rows `re-mp64-bestperf`, `re-baseline-warm`. The plugin aligns the bucket up to multiples of 64; prompts longer than it are rejected, not truncated. | [docs/npuw-tuning.md](npuw-tuning.md) |
-| `BEST_PERF` costs **19.8 s cold compile** (per model/config/compiler cache key) and **~1.1 s warm load** from a persistent `CACHE_DIR`. | [docs/npuw-tuning.md](npuw-tuning.md) |
-| Chunked prefill is **slower** than static prefill at 0.6B (476 vs 691 tok/s on a 289-token prompt; historical rows, not re-measured). | [docs/npuw-tuning.md](npuw-tuning.md) |
+| NPUW Qwen3-0.6B INT4 decode is **44.6 tok/s** with `GENERATE_HINT=BEST_PERF` at mpl=64; baseline `FAST_COMPILE` is 36.5 tok/s (token-ID accounting, re-measured 2026-11-19). | [https://github.com/FlossWare/accelerator-npu/blob/main/docs/npuw-tuning.md](https://github.com/FlossWare/accelerator-npu/blob/main/docs/npuw-tuning.md) |
+| TTFT is dominated by the shape bucket: **189 ms** at `MAX_PROMPT_LEN=64` (BEST_PERF), **297 ms** at 256 (baseline) — rows `re-mp64-bestperf`, `re-baseline-warm`. The plugin aligns the bucket up to multiples of 64; prompts longer than it are rejected, not truncated. | [https://github.com/FlossWare/accelerator-npu/blob/main/docs/npuw-tuning.md](https://github.com/FlossWare/accelerator-npu/blob/main/docs/npuw-tuning.md) |
+| `BEST_PERF` costs **19.8 s cold compile** (per model/config/compiler cache key) and **~1.1 s warm load** from a persistent `CACHE_DIR`. | [https://github.com/FlossWare/accelerator-npu/blob/main/docs/npuw-tuning.md](https://github.com/FlossWare/accelerator-npu/blob/main/docs/npuw-tuning.md) |
+| Chunked prefill is **slower** than static prefill at 0.6B (476 vs 691 tok/s on a 289-token prompt; historical rows, not re-measured). | [https://github.com/FlossWare/accelerator-npu/blob/main/docs/npuw-tuning.md](https://github.com/FlossWare/accelerator-npu/blob/main/docs/npuw-tuning.md) |
 | NPUW stores the KV cache in **FP16** (source-verified), independent of INT4 weights; CPU-vs-NPU greedy output was strictly token-identical on 8/10 battery tests: one near-tie argmax flip, and one 193-token-prompt run where the NPU matched all 127 common tokens but stopped one token short of 128 (prompt + output = 320 = mpl + min-response). Per-step top-1-logprob drift: mean ≤ 0.04, max 0.15; cosine similarity of the 16-step top-1-logprob vectors ≥ 0.9992 (raw minimum 0.99929; not a full-logit cosine). | [docs/correctness.md](correctness.md) |
 | One pipeline + FIFO queue serves **1.8–1.9 successful req/s** (16-token requests, clean `re-w1-*` runs); concurrency adds latency linearly and no throughput. Clean two-pipeline runs: sequential a wash (1.88 req/s), ~16% faster under 4 clients (2.17 vs 1.86 req/s). At `mpl=64` a session holds only ~3 short exchanges. | [docs/serving.md](serving.md) |
-| Platform 3720 defaults to the **driver** NPU compiler on Linux and fails model-independently; `IE_NPU_COMPILER_TYPE=PLUGIN` is mandatory. Upstream openvino#38738 is closed "not planned"; no Intel driver release through v1.38.0 documents a fix. | [docs/driver-compiler.md](driver-compiler.md) |
-| openvino#39184 (open) reports Qwen3.5-4B INT8 failing on NPU37XX due to dynamic hybrid KV-cache shapes — relevant to model/format choice in M2. | [docs/driver-compiler.md](driver-compiler.md) |
+| Platform 3720 defaults to the **driver** NPU compiler on Linux and fails model-independently; `IE_NPU_COMPILER_TYPE=PLUGIN` is mandatory. Upstream openvino#38738 is closed "not planned"; no Intel driver release through v1.38.0 documents a fix. | [https://github.com/FlossWare/accelerator-npu/blob/main/docs/driver-compiler.md](https://github.com/FlossWare/accelerator-npu/blob/main/docs/driver-compiler.md) |
+| openvino#39184 (open) reports Qwen3.5-4B INT8 failing on NPU37XX due to dynamic hybrid KV-cache shapes — relevant to model/format choice in M2. | [https://github.com/FlossWare/accelerator-npu/blob/main/docs/driver-compiler.md](https://github.com/FlossWare/accelerator-npu/blob/main/docs/driver-compiler.md) |
 | Platform: Core Ultra 7 265H, NPU PCI `8086:7d1d` (platform 3720), Fedora 44 kernel `7.3.4-200.fc44.x86_64`, intel-npu-driver 1.32.0, Level Zero 26.35.39758.21, OpenVINO 2026.5.0 commit `88f8c6bf7c`, GenAI `releases/2026/5` @ `2de7224b`. The Intel Arc GPU has **not** been identified or tested in this repository yet. | [docs/environment.md](environment.md), [hardware/thinkpad-p1-gen8.md](../hardware/thinkpad-p1-gen8.md) |
 
 ### Measured facts vs. interpretation vs. hypothesis
@@ -195,7 +195,7 @@ numerator and must not be mixed with `re-*` in one comparison) and
 - **Requested vs generated tokens:** `max_new_tokens` is not a token count either.
   NPUW stops silently once `prompt_tokens + generated_tokens` reaches
   `MAX_PROMPT_LEN + MIN_RESPONSE_LEN` (issue #13,
-  [npu-early-stop-investigation.md](npu-early-stop-investigation.md)), and EOS can
+  [npu-early-stop-investigation.md](https://github.com/FlossWare/accelerator-npu/blob/main/docs/npu-early-stop-investigation.md)), and EOS can
   stop earlier; every milestone records `generated_tokens` and sizes its NPUW
   config so the requested length fits the window.
 - **Methodology-change rule:** if a future runtime exposes a different reliable
@@ -822,7 +822,7 @@ complete (2026-11-19). It is the baseline this roadmap builds on.
 | Kind | Artifacts |
 |---|---|
 | Code | [scripts/env.sh](../scripts/env.sh), [scripts/run-npuw.sh](../scripts/run-npuw.sh), [benchmarks/benchmark.py](../benchmarks/benchmark.py), [validation/validate.py](../validation/validate.py), [serving/server.py](../serving/server.py), [serving/bench_serving.py](../serving/bench_serving.py) |
-| Documentation | [README.md](../README.md), [docs/environment.md](environment.md), [docs/npuw-tuning.md](npuw-tuning.md), [docs/correctness.md](correctness.md), [docs/serving.md](serving.md), [docs/driver-compiler.md](driver-compiler.md), [hardware/thinkpad-p1-gen8.md](../hardware/thinkpad-p1-gen8.md) |
+| Documentation | [README.md](../README.md), [docs/environment.md](environment.md), [https://github.com/FlossWare/accelerator-npu/blob/main/docs/npuw-tuning.md](https://github.com/FlossWare/accelerator-npu/blob/main/docs/npuw-tuning.md), [docs/correctness.md](correctness.md), [docs/serving.md](serving.md), [https://github.com/FlossWare/accelerator-npu/blob/main/docs/driver-compiler.md](https://github.com/FlossWare/accelerator-npu/blob/main/docs/driver-compiler.md), [hardware/thinkpad-p1-gen8.md](../hardware/thinkpad-p1-gen8.md) |
 | Raw results | [benchmarks/results/results.jsonl](../benchmarks/results/results.jsonl), [validation/results/validation-results.json](../validation/results/validation-results.json), [serving/results/serving-results.jsonl](../serving/results/serving-results.jsonl) |
 
 When an active milestone completes, it moves into this section with the same three
