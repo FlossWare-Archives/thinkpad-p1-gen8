@@ -212,20 +212,23 @@ Two runtime gotchas discovered during the project (both bite silently):
 | [validation/](validation/) | `validate.py` + raw results (`results/validation-results.json`) |
 | [accelerator-serving](https://github.com/FlossWare/accelerator-serving) | multi-session serving prototype + benchmark client + raw results (moved) |
 | [llm-eval](https://github.com/FlossWare/llm-eval) | model measurement campaign: fixtures, eval driver, sweeps, fixture miners, outcome ledger (moved) |
-| [rpm/](rpm/) | RPM/DEB packaging of the Vulkan Ollama build, published to packagecloud — install + usage: [rpm/README.md](rpm/README.md) |
+| [accelerator-gpu](https://github.com/FlossWare/accelerator-gpu) | `flossware-ollama-vulkan` RPM/DEB packaging + the daily upstream tracker (moved) |
 | [hardware/](hardware/) | platform notes for the ThinkPad P1 Gen 8 |
 
 ## Packages (installable Ollama build)
 
-The Vulkan Ollama build used on this machine is packaged and published
-for Fedora 44, Debian trixie, and Ubuntu noble. The **primary channel**
-is GitHub Pages (packagecloud.io mirrors it best-effort):
+Packaging moved to
+[accelerator-gpu](https://github.com/FlossWare/accelerator-gpu) (its
+semantic home: the Vulkan GPU build). The **live channel** is now
+`flossware.github.io/accelerator-gpu/repo/...`; the previous channel
+served from this repository is **frozen at 0.40.25-2** — update your
+dnf/apt configs:
 
 ```sh
 sudo tee /etc/yum.repos.d/flossware.repo <<'EOF'
 [flossware]
-name=FlossWare (Vulkan Ollama for the ThinkPad P1 Gen 8)
-baseurl=https://flossware.github.io/thinkpad-p1-gen8/repo/yum/fedora/44/$basearch
+name=FlossWare (Vulkan Ollama)
+baseurl=https://flossware.github.io/accelerator-gpu/repo/yum/fedora/44/$basearch
 enabled=1
 gpgcheck=0
 EOF
@@ -233,8 +236,9 @@ sudo dnf install flossware-ollama-vulkan
 ```
 
 Debian/Ubuntu, the packagecloud mirror, post-install usage (service
-enable, iGPU-offload verification, model store), Maven hosting, and the
-full pipeline description: [rpm/README.md](rpm/README.md).
+enable, iGPU-offload verification, model store), and the full pipeline
+description:
+[accelerator-gpu's rpm/README.md](https://github.com/FlossWare/accelerator-gpu/blob/main/rpm/README.md).
 
 ## Tests and CI
 
