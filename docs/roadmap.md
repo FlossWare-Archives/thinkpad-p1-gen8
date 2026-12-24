@@ -48,7 +48,7 @@ These are measurements from one P1 Gen 8 configuration, not guarantees for every
 - [NPU environment snapshot](environment.md)
 - [NPUW tuning results](https://github.com/FlossWare/accelerator-npu/blob/main/docs/npuw-tuning.md)
 - [Correctness methodology](correctness.md)
-- [Serving architecture and benchmarks](serving.md)
+- [Serving architecture and benchmarks](https://github.com/FlossWare/accelerator-serving/blob/main/docs/serving.md)
 - [Driver/compiler investigation](https://github.com/FlossWare/accelerator-npu/blob/main/docs/driver-compiler.md)
 - [GPU and fleet results](roadmap-history.md#L603)
 - [Raw benchmark results](../benchmarks/results/)

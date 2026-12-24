@@ -22,4 +22,4 @@ jobs:
           python -m pip install pytest
           python -m pip install git+https://github.com/FlossWare/accelerator.git
       - name: Run unit tests
-        run: python -m pytest serving/ benchmarks/ -v
+        run: python -m pytest benchmarks/ -v

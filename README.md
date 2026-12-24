@@ -18,7 +18,8 @@ See the [current roadmap](docs/roadmap.md) for completed milestones and remainin
 Status: complete (2026-11-19); its environment and benchmark figures below are a dated,
 reproducible baseline rather than a claim that the machine has not changed since then.
 
-**Project 2: fully-automated model measurement campaign** (`eval/`).
+**Project 2: fully-automated model measurement campaign**
+(now [FlossWare/llm-eval](https://github.com/FlossWare/llm-eval)).
 Status: complete (2026-11-22). Every reachable model tier — 13 local OpenVINO
 models, 10 ollama models, 3 free gateway models, 3 Claude models, 28 paid
 gateway models — was measured on the same 11 seeded-defect code-review
@@ -29,17 +30,17 @@ from 0.6B up scores 11/11); the real routing signal is time-budget failures
 of small thinking models, runtime choice (same weights: 3/11 as an OpenVINO
 IR vs 11/11 through ollama), and economics (qwen3-coder-30b-a3b matches
 premium-model catch rate at ~9 s and $0 per request). All raw outcomes:
-[`eval/results/outcomes.jsonl`](eval/results/outcomes.jsonl).
+[`eval/results/outcomes.jsonl`](https://github.com/FlossWare/llm-eval/blob/main/eval/results/outcomes.jsonl).
 
 One hardware-relevant result: **stock ollama builds are CUDA/ROCm-only and
 cannot use the Arc iGPU** — everything silently runs on CPU until ollama
 0.40.17 (Vulkan backend) is installed as a full binary+runner tree with
 `OLLAMA_VULKAN=1` and `OLLAMA_IGPU_ENABLE=1`. Verified by journal
 `offloaded N/M layers to GPU` lines (37/37 for qwen3:4b, ~13 s/response vs
-5-minute CPU timeouts). `eval/rerun_ollama_gpu.sh` refuses to run unless
+5-minute CPU timeouts). `rerun_ollama_gpu.sh` in [llm-eval](https://github.com/FlossWare/llm-eval) refuses to run unless
 GPU offload is evidenced in the journal.
 
-`eval/` also contains fixture miners that turn real code history into
+[llm-eval](https://github.com/FlossWare/llm-eval) also contains fixture miners that turn real code history into
 evaluation fixtures: `mine_own_repos.py` (git-log mining: a small
 defect-named follow-up commit labels the change a reviewer should have
 caught; aged untouched changes are clean false-positive baselines) and
@@ -77,15 +78,14 @@ hardware profile, validation, benchmarks, and measured results:
   tests token-identical; one diverges by a near-tie argmax flip from FP16 precision,
   and one matches on all 127 common tokens but the NPU stopped one token short of 128 (details and measured drift in
   [docs/correctness.md](docs/correctness.md)).
-- **Serving prototype**: single persistent pipeline + FIFO queue with request
-  isolation, explicit sessions, and graceful shutdown
-  ([serving/](serving/), [docs/serving.md](docs/serving.md)); runs on NPU or
-  the Arc iGPU (`--device GPU`, optional `--f32` exactness mode) and exposes a
-  text-only Anthropic Messages-API shim at `POST /v1/messages` plus an OpenAI
-  Chat Completions endpoint at `POST /v1/chat/completions` — both translated
-  by [`accelerator.adapters`](https://github.com/FlossWare/accelerator) with
-  tokenizer-true usage, reported stop reasons, and no fake streaming
-  ([docs/serving.md](docs/serving.md)).
+- **Serving prototype** (now
+  [FlossWare/accelerator-serving](https://github.com/FlossWare/accelerator-serving)): single persistent pipeline + FIFO
+  queue with request isolation, explicit sessions, and graceful shutdown;
+  runs on NPU or the Arc iGPU (`--device GPU`, optional `--f32` exactness
+  mode) and exposes text-only Anthropic Messages (`/v1/messages`) and OpenAI
+  Chat Completions (`/v1/chat/completions`) endpoints, translated by
+  [`accelerator.adapters`](https://github.com/FlossWare/accelerator) with
+  tokenizer-true usage, reported stop reasons, and no fake streaming.
 - **Local-model fleet (measured on the Arc iGPU)**: Qwen3-0.6B through
   Qwen3-30B-A3B — the 30B-A3B MoE runs at 28–30 tok/s (~4B-dense speed);
   full table in [docs/roadmap.md](docs/roadmap.md).
@@ -161,7 +161,7 @@ not affect.
 - The earlier "two pipelines are 22% slower" claim is **withdrawn**: it compared
   single-pipeline runs that each had 4/20 failed requests (counted as completed)
   against clean two-pipeline runs. The clean re-runs (rows `re-w*` in
-  [`serving/results/serving-results.jsonl`](serving/results/serving-results.jsonl),
+  [`serving-results.jsonl`](https://github.com/FlossWare/accelerator-serving/blob/main/serving/results/serving-results.jsonl),
   20/20 successful in every run) replace that comparison: sequential throughput is a
   wash (1.93 vs 1.88 successful req/s for one vs two pipelines), and under 4 concurrent
   clients two pipelines are ~16% faster (2.17 vs 1.86 req/s). See
@@ -210,8 +210,8 @@ Two runtime gotchas discovered during the project (both bite silently):
 | [scripts/](scripts/) | `env.sh` (environment) and `run-npuw.sh` (best-config launch) |
 | [benchmarks/](benchmarks/) | `benchmark.py` + raw results (`results/results.jsonl`) |
 | [validation/](validation/) | `validate.py` + raw results (`results/validation-results.json`) |
-| [serving/](serving/) | multi-session serving prototype + benchmark client + raw results |
-| [eval/](eval/) | model measurement campaign: fixtures, eval driver, sweeps, fixture miners, outcome ledger |
+| [accelerator-serving](https://github.com/FlossWare/accelerator-serving) | multi-session serving prototype + benchmark client + raw results (moved) |
+| [llm-eval](https://github.com/FlossWare/llm-eval) | model measurement campaign: fixtures, eval driver, sweeps, fixture miners, outcome ledger (moved) |
 | [rpm/](rpm/) | RPM/DEB packaging of the Vulkan Ollama build, published to packagecloud — install + usage: [rpm/README.md](rpm/README.md) |
 | [hardware/](hardware/) | platform notes for the ThinkPad P1 Gen 8 |
 
@@ -250,7 +250,8 @@ regression tests (stdlib only plus `pytest`). A GitHub Actions workflow
 tests on pushes to `main` and on pull requests (Python 3.14, `pytest` only, verbose
 output so a failing test is named in the log; a failing test fails the check).
 Hardware-dependent scripts (`benchmarks/benchmark.py`, `validation/validate.py`,
-`validation/boundary_probe.py`, `scripts/run-npuw.sh`, a live `serving/server.py`) need
+`validation/boundary_probe.py`, `scripts/run-npuw.sh`, a live accelerator-serving
+`server.py`) need
 the NPU machine and are not part of CI.
 
 ## Evidence classification
