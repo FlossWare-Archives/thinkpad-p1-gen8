@@ -19,7 +19,8 @@ Status: complete (2026-11-19); its environment and benchmark figures below are a
 reproducible baseline rather than a claim that the machine has not changed since then.
 
 **Project 2: fully-automated model measurement campaign**
-(now [FlossWare/llm-eval](https://github.com/FlossWare/llm-eval)).
+(moved to Red Hat internal infrastructure (measured models via the
+internal EnMaaS gateway); it is no longer a FlossWare repository).
 Status: complete (2026-11-22). Every reachable model tier — 13 local OpenVINO
 models, 10 ollama models, 3 free gateway models, 3 Claude models, 28 paid
 gateway models — was measured on the same 11 seeded-defect code-review
@@ -30,17 +31,17 @@ from 0.6B up scores 11/11); the real routing signal is time-budget failures
 of small thinking models, runtime choice (same weights: 3/11 as an OpenVINO
 IR vs 11/11 through ollama), and economics (qwen3-coder-30b-a3b matches
 premium-model catch rate at ~9 s and $0 per request). All raw outcomes:
-[`eval/results/outcomes.jsonl`](https://github.com/FlossWare/llm-eval/blob/main/eval/results/outcomes.jsonl).
+the outcomes ledger lives with the internal copy.
 
 One hardware-relevant result: **stock ollama builds are CUDA/ROCm-only and
 cannot use the Arc iGPU** — everything silently runs on CPU until ollama
 0.40.17 (Vulkan backend) is installed as a full binary+runner tree with
 `OLLAMA_VULKAN=1` and `OLLAMA_IGPU_ENABLE=1`. Verified by journal
 `offloaded N/M layers to GPU` lines (37/37 for qwen3:4b, ~13 s/response vs
-5-minute CPU timeouts). `rerun_ollama_gpu.sh` in [llm-eval](https://github.com/FlossWare/llm-eval) refuses to run unless
+5-minute CPU timeouts). `rerun_ollama_gpu.sh` in the internal eval repo refuses to run unless
 GPU offload is evidenced in the journal.
 
-[llm-eval](https://github.com/FlossWare/llm-eval) also contains fixture miners that turn real code history into
+The internal eval repo also contains fixture miners that turn real code history into
 evaluation fixtures: `mine_own_repos.py` (git-log mining: a small
 defect-named follow-up commit labels the change a reviewer should have
 caught; aged untouched changes are clean false-positive baselines) and
@@ -211,7 +212,7 @@ Two runtime gotchas discovered during the project (both bite silently):
 | [benchmarks/](benchmarks/) | `benchmark.py` + raw results (`results/results.jsonl`) |
 | [validation/](validation/) | `validate.py` + raw results (`results/validation-results.json`) |
 | [accelerator-serving](https://github.com/FlossWare/accelerator-serving) | multi-session serving prototype + benchmark client + raw results (moved) |
-| [llm-eval](https://github.com/FlossWare/llm-eval) | model measurement campaign: fixtures, eval driver, sweeps, fixture miners, outcome ledger (moved) |
+| llm-eval (internal) | model measurement campaign: fixtures, eval driver, sweeps, fixture miners, outcome ledger (moved to Red Hat internal infrastructure) |
 | [accelerator-gpu](https://github.com/FlossWare/accelerator-gpu) | `flossware-ollama-vulkan` RPM/DEB packaging + the daily upstream tracker (moved) |
 | [hardware/](hardware/) | platform notes for the ThinkPad P1 Gen 8 |
 
