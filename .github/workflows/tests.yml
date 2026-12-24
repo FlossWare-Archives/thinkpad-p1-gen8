@@ -18,6 +18,8 @@ jobs:
         with:
           python-version: "3.14"
       - name: Install test dependencies
-        run: python -m pip install pytest
+        run: |
+          python -m pip install pytest
+          python -m pip install git+https://github.com/FlossWare/accelerator.git
       - name: Run unit tests
         run: python -m pytest serving/ benchmarks/ -v

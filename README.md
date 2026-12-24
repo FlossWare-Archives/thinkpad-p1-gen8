@@ -81,7 +81,11 @@ hardware profile, validation, benchmarks, and measured results:
   isolation, explicit sessions, and graceful shutdown
   ([serving/](serving/), [docs/serving.md](docs/serving.md)); runs on NPU or
   the Arc iGPU (`--device GPU`, optional `--f32` exactness mode) and exposes a
-  text-only Anthropic Messages-API shim at `POST /v1/messages`.
+  text-only Anthropic Messages-API shim at `POST /v1/messages` plus an OpenAI
+  Chat Completions endpoint at `POST /v1/chat/completions` — both translated
+  by [`accelerator.adapters`](https://github.com/FlossWare/accelerator) with
+  tokenizer-true usage, reported stop reasons, and no fake streaming
+  ([docs/serving.md](docs/serving.md)).
 - **Local-model fleet (measured on the Arc iGPU)**: Qwen3-0.6B through
   Qwen3-30B-A3B — the 30B-A3B MoE runs at 28–30 tok/s (~4B-dense speed);
   full table in [docs/roadmap.md](docs/roadmap.md).
