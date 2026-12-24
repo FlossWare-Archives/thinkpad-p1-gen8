@@ -31,7 +31,7 @@ These are measurements from one P1 Gen 8 configuration, not guarantees for every
 
 1. **M4 compatibility matrix:** keep the current Fedora/OpenVINO/GenAI/NPU-driver/Level Zero combination as the baseline. Before changing any component, capture versions, preserve rollback, and run NPU, GPU, correctness, and serving smoke tests. Record failed upgrades as data.
 2. **Embedding and reranking characterization:** the repository has working embedding paths and a proposed service/package direction, but a comparable GPU/NPU benchmark and operational service contract still need to be documented.
-3. **Packaging:** continue the RPM/DEB work from [rpm/README.md](../rpm/README.md). Keep the implemented Vulkan Ollama package clearly distinct from proposed embedding, NPU-generation, and reranker services.
+3. **Packaging:** continue the RPM/DEB work from [RPM/DEB packaging](https://github.com/FlossWare/accelerator-gpu/blob/main/rpm/README.md). Keep the implemented Vulkan Ollama package clearly distinct from proposed embedding, NPU-generation, and reranker services.
 
 ## Evidence and measurement rules
 
@@ -52,4 +52,4 @@ These are measurements from one P1 Gen 8 configuration, not guarantees for every
 - [Driver/compiler investigation](https://github.com/FlossWare/accelerator-npu/blob/main/docs/driver-compiler.md)
 - [GPU and fleet results](roadmap-history.md#L603)
 - [Raw benchmark results](../benchmarks/results/)
-- [RPM/DEB packaging](../rpm/README.md)
+- [RPM/DEB packaging](https://github.com/FlossWare/accelerator-gpu/blob/main/rpm/README.md)
